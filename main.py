@@ -34,7 +34,8 @@ def main():
         name = file.name.split('.')[0]
         process.writeDatingsTTL(name)
         process.writeSitesTTL(name)
-        process.writeLabelsTTL(name)
+ 
+    process.writeLabelsTTL()
 
     return
 

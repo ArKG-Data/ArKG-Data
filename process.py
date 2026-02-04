@@ -102,13 +102,13 @@ class Process:
                     if "/" in data["Sample type"][i]:
                         multiple = data["Sample type"][i].split("/")
                         for m in multiple:
-                            self.materials.add(m)
+                            self.materials.add(m.strip().capitalize())
                             material = m.strip().replace(" ", "_").replace("(","").replace(")","")
                             material = material.capitalize()
                             f.write(
                                 f':{labCode} wdt:P186 :{material} .\n')
                     else:
-                        self.materials.add(data["Sample type"][i])
+                        self.materials.add(data["Sample type"][i].strip().capitalize())
                         material = data["Sample type"][i].strip().replace(" ", "_").replace("(","").replace(")","")
                         material = material.capitalize()
                         f.write(
@@ -117,14 +117,14 @@ class Process:
                 # Extra info about material (Sample type info)
 
                 if not pd.isna(data["Sample type info"][i]):
-                    self.materials_einfo.add(data["Sample type info"][i])
+                    self.materials_einfo.add(data["Sample type info"][i].strip().capitalize())
                     f.write(
                             f':{labCode} :sample_type_info :{data["Sample type info"][i].strip().replace("/", "%2F").replace(".", "").replace("?", "").replace(" ", "_").replace("(", "%28").replace(")", "%29").replace(" ", "").replace("&", "%26").replace(",", "%2C").capitalize()} .\n')
                 
                 # Biomolecule
 
                 if not pd.isna(data["Biomolecule"][i]):
-                    self.biomolecule.add(data["Biomolecule"][i])
+                    self.biomolecule.add(data["Biomolecule"][i].strip().capitalize())
                     f.write(
                             f':{labCode} :biomolecule :{data["Biomolecule"][i]} .\n')
 
@@ -181,8 +181,8 @@ class Process:
                 f.write(
                 f':{site.replace(" ", "").replace("*", "").replace(" ", "-").replace("/", "%2F").replace(",", "%2C").replace('"', '%27').replace("(", "%28").replace(")", "%29").replace("&", "%26").replace(";", "%3B").replace(".", "").replace("‚", "").replace("#", "%23")} rdfs:label "{site.strip().replace('"', "'")}" .\n')
 
-    def writeLabelsTTL(self, fileName):
-        with open('output/' + fileName + '-labels.ttl', 'w') as f:
+    def writeLabelsTTL(self):
+        with open('output/labels.ttl', 'w') as f:
             if self.testing:
                 self.prefixes(f)
 
